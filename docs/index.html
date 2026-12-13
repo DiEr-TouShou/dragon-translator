@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>龙语翻译器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#34274d;--p:#7547d7;color:var(--ink);background:radial-gradient(#e0d9f6 1.2px,transparent 1.4px) 0 0/19px 19px,#f6f3ff;font:16px "Microsoft YaHei",sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(960px,92%);margin:32px auto}header{height:228px;position:relative;display:flex;justify-content:center;flex-direction:column;padding-left:4%}
+h1{font-size:clamp(44px,6.7vw,74px);letter-spacing:3px;margin:0;font-weight:1000;line-height:1.35;transform:rotate(-3deg);width:fit-content;color:white;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;filter:drop-shadow(0 6px #443061)}
+h1 span{color:#ffdc67}header p{font-weight:bold;margin:22px 0 0 3px;letter-spacing:2px;color:#63537d}
+img{position:absolute;right:1%;bottom:-15px;width:39%;height:112%;object-fit:contain;object-position:bottom}
+aside{position:absolute;right:35%;top:24%;background:white;border:2px solid;border-radius:21px 21px 3px 21px;transform:rotate(-6deg);padding:9px 15px;font-weight:bold;font-size:14px;box-shadow:0 3px #392952}
+article{position:relative;background:white;border:3px solid;border-radius:25px;box-shadow:0 7px var(--ink);padding:22px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+.pane{display:flex;flex-direction:column;min-width:0;border:2px solid #ddd7ea;border-radius:17px;padding:19px 22px 14px}
+.pane:focus-within:first-child{border-color:#9971e9}.result{background:#f3eeff;border-color:#dcd0ff}
+.row,button,nav,footer,strong{display:flex;align-items:center;gap:8px}.row,footer{justify-content:space-between}strong{font-size:18px}.result strong{color:#6a39c7}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2}
+button{cursor:pointer;background:transparent;border:0;font:inherit;color:inherit;justify-content:center;font-weight:bold;padding:7px 9px;border-radius:10px;font-size:14px;transition:.15s}
+button:hover{background:#e9e1ff;color:#6335bf}button:active{transform:translateY(2px)}button svg{width:17px;height:17px}
+textarea,#out{background:none;color:inherit;border:none;outline:none;font:18px/1.8 "Microsoft YaHei",sans-serif;padding:0;margin:16px 0;width:100%;height:170px;resize:none;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+small,.sub{color:#796d90}.sub{font-size:14px;min-height:33px}.arrow{position:absolute;background:#ffdc65;border:2px solid;border-radius:50%;width:42px;height:42px;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 3px}
+footer{margin:22px 2px 3px}nav{gap:4px;background:#f3f0f9;border-radius:13px;padding:4px}nav button{padding:10px 15px;color:#76698d}
+nav [aria-pressed=true]{background:#ffdf72;color:var(--ink);box-shadow:0 0 0 2px,0 3px}
+#go{font-size:19px;color:white;background:#8152e8;border:2px solid var(--ink);box-shadow:0 4px var(--ink);padding:14px 44px;border-radius:15px;letter-spacing:1px}#go:hover{background:#6c3ad3}#go svg{width:23px;height:23px}
+.level{gap:16px}.level strong{font-size:16px}
+details{text-align:center;font-size:13px;color:#796a94;line-height:2;margin:24px auto 0}summary{cursor:pointer;width:fit-content;margin:auto}a{color:#6335bf}
+@media(max-width:810px){aside{display:none}header{height:22vw}nav button{padding:9px}#go{padding:13px 19px}}
+@media(max-width:690px){main{margin:15px auto}header{height:30vw;padding-left:1%}h1{font-size:8.5vw;-webkit-text-stroke:5px var(--ink);letter-spacing:1px}header p{font-size:3vw;letter-spacing:0;margin:13px 0 0}img{width:43%;right:-2%;bottom:-6px}article{padding:12px;border-radius:19px}section{grid-template-columns:1fr;gap:10px}.pane{padding:9px 13px}.arrow{display:none}textarea,#out{font-size:16px;height:90px;margin:6px 0}#out{height:142px}footer{flex-direction:column;margin:14px 0 3px;gap:14px}.level{gap:6px;width:100%}.level strong{font-size:14px}nav{gap:1px}nav button{font-size:13px;padding:9px 7px}#go{width:100%}.level svg{display:none}details{margin-top:16px}}
+</style></head><body>
+<main>
+<header><h1><span>龙语</span>翻译器</h1><p>把一句人话，翻成满满的 GPT 味。</p>
+<img src="./art.CFC0906B03.png" alt="抱着盾牌、举手解释的白发 GPT 龙娘"><aside>先叠个甲！</aside></header>
+<article><section>
+<div class="pane"><div class="row"><strong data-icon="chat"><label for="src">人话</label></strong><button id="clear" data-icon="trash">清空</button></div>
+<textarea id="src" maxlength="300" placeholder="输入一句想翻译的话…">我不想上班。</textarea>
+<div class="row sub"><button id="example" data-icon="dice">随机例句</button><small id="count"></small></div></div>
+<div class="arrow" data-icon="arrow"></div>
+<div class="pane result"><div class="row"><strong data-icon="star">龙言龙语</strong><button id="copy" data-icon="copy"><span>复制</span></button></div>
+<div id="out" aria-live="polite"></div><div class="row sub"><button id="again" data-icon="refresh">换个说法</button></div></div>
+</section>
+<footer><div class="row level"><strong data-icon="shield">叠甲等级</strong><nav aria-label="叠甲等级"><button>轻度</button><button aria-pressed="true">标准</button><button>防御拉满</button></nav></div>
+<button id="go" data-icon="star">翻译成龙语</button></footer></article>
+<details><summary>关于防御龙</summary>社区玩梗作品 · 本地规则改写 · 与 OpenAI 无官方关联<br>灵感来自 <a href="https://www.bilibili.com/video/BV1un1xz9E1B/" target="_blank" rel="noopener">B 站防御白龙</a> 和 <a href="https://github.com/Tests4gptplay/ai-gijinka-art-world/blob/main/characters/gpt.md" target="_blank" rel="noopener">GPT 白龙形象档案</a>。插图由 AI 生成。</details>
+</main>
+<script>
+const paths={chat:'M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-2 0-2-2V6q0-2 3-2M7 10h.1m4.9 0h.1m4.9 0h.1',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',star:'M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 1v6m-3-3h6',arrow:'M3 12h17m-7-7 7 7-7 7',shield:'M12 2l9 4v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6',dice:'M3 3h18v18H3Z M7 7h.5M12 12h.5M17 17h.5',copy:'M9 9h12v12H9ZM15 5V3H3v12h2',refresh:'M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6'};
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[el.dataset.icon]+'"/></svg>'))
+</script>
+<script src="./app.9F8398484A.js"></script></body></html>
+
